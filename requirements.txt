@@ -1,0 +1,7 @@
+confluent-kafka
+psycopg[binary]
+# API commune et serveur HTTP
+fastapi==0.165.0
+uvicorn==0.55.0
+# Client HTTP OSRM et tests FastAPI (paquet exact : httpx2, déjà présent)
+httpx2==2.16.2

@@ -1,0 +1,16 @@
+.git
+.venv
+.vscode
+.local-demo
+.local-backups
+**/__pycache__
+**/*.pyc
+mobile
+docs
+tests
+demo
+benchmarks
+scripts
+sql
+*.md
+run_all.txt

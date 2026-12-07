@@ -1,0 +1,66 @@
+LANCER L'APPLICATION — PowerShell, depuis la racine du projet
+==============================================================
+
+A) UN SEUL docker compose up (recommandé)
+-----------------------------------------
+0. Docker Desktop doit être lancé.
+
+1. Serveur complet : base + Kafka + topics + initialisation + API + consumers
+     docker compose up --build
+   (premier démarrage : quelques minutes ; ajouter -d pour le lancer en arrière-plan)
+   Vérifier : docker compose ps            -> api "healthy"
+              http://localhost:8001/health  -> {"status":"ok"}
+
+2. Application mobile (reste sur la machine : Expo)
+   Une seule fois :   cd mobile ; npm ci ; cd ..
+   A chaque fois :    py -3.13 scripts/dev.py mobile
+   (détecte l'IP du PC, écrit EXPO_PUBLIC_API_URL=http://<IP>:8001 dans mobile/.env.local, lance Expo)
+   Scanner le QR code avec Expo Go, même Wi-Fi que le PC. Pare-feu : autoriser Node/Python (Réseaux privés).
+
+3. Voir les signalements arriver
+     docker compose logs -f confirm-consumer      -> "stored ... reported open"
+     http://<IP>:8001/confirmations/recent
+
+Arrêter :                docker compose down
+Repartir de zéro :       docker compose down -v ; docker compose up --build
+Vérification de position toujours exigée par le serveur :
+     $env:DEMO_MODE='0' ; docker compose up --build -d
+Quorum « fermée » à 1 (démo en solo) :
+     docker compose exec db psql -U pharma -d pharmacy -c "UPDATE app_settings SET value = 1 WHERE key = 'closed_quorum'"
+
+
+B) MODE « PLUSIEURS TERMINAUX » (API et consumer lancés depuis Python, pour déboguer)
+-------------------------------------------------------------------------------------
+Ne pas lancer A) et B) en même temps : mêmes ports (5432, 9092, 8001).
+
+Installation (une seule fois)
+   py -3.13 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   cd mobile ; npm ci ; cd ..
+
+Terminal 1 — base + Kafka seulement, puis données de test
+   py -3.13 scripts/dev.py up
+   py -3.13 scripts/dev.py sql-seed      # DESTRUCTIF : recrée les tables (gardes de test : 10 h)
+
+Terminal 2 — API
+   $env:DATABASE_URL='postgresql://pharma:pharma@localhost:5432/pharmacy'
+   $env:KAFKA_BOOTSTRAP='localhost:9092'
+   .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 0.0.0.0 --port 8001 --no-access-log
+   -> la ligne "Database: ... | Kafka: ..." doit être la même que celle du consumer
+
+Terminal 3 — consumer des confirmations (écrit les signalements en base)
+   $env:DATABASE_URL='postgresql://pharma:pharma@localhost:5432/pharmacy'
+   $env:KAFKA_BOOTSTRAP='localhost:9092'
+   .\.venv\Scripts\python.exe -m confirm.consumer
+   (équivalent : py -3.13 scripts/dev.py confirm-consumer)
+
+Terminal 4 — mobile
+   py -3.13 scripts/dev.py mobile
+
+Arrêt : Ctrl+C dans chaque terminal, puis  py -3.13 scripts/dev.py down
+
+
+Démo réaliste (base demo@55432 / Kafka 59092) : voir docs/demo-realistic.md ; exporter
+DATABASE_URL=postgresql://demo:demo@127.0.0.1:55432/pharmacy_demo et KAFKA_BOOTSTRAP=127.0.0.1:59092
+pour l'API ET pour le consumer, et utiliser  python -m confirm.consumer  pour les confirmations
+(demo/realistic.py consumer ne lance que le consumer des gardes, topic duty-rota).

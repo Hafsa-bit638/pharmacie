@@ -1,0 +1,19 @@
+{
+  "version": 0.6,
+  "elements": [
+    {"type":"node","id":8000001,"lat":33.59,"lon":-7.62,"tags":{"amenity":"pharmacy","name":"PHARMACIE FICTIVE A","addr:full":"Adresse fictive de test","phone":"0000000000"}},
+    {"type":"node","id":8000002,"lat":33.60,"lon":-7.61,"tags":{"amenity":"pharmacy","name":"  ","name:fr":"PHARMACIE FICTIVE FR"}},
+    {"type":"node","id":8000003,"lat":33.61,"lon":-7.60,"tags":{"amenity":"pharmacy","name:ar":"صيدلية تجريبية","addr:street":"Rue fictive","addr:housenumber":"1"}},
+    {"type":"node","id":8000004,"lat":33.72,"lon":-7.38,"tags":{"amenity":"pharmacy","name:en":"FICTIONAL PHARMACY"}},
+    {"type":"node","id":8000005,"lat":33.59,"lon":-7.63,"tags":{"amenity":"pharmacy","name":" ","name:fr":"","name:ar":" ","name:en":""}},
+    {"type":"node","id":8000006,"lat":null,"lon":-7.62,"tags":{"amenity":"pharmacy","name":"FICTIF SANS POSITION"}},
+    {"type":"node","id":8000007,"lat":0,"lon":0,"tags":{"amenity":"pharmacy","name":"FICTIF HORS ZONE"}},
+    {"type":"way","id":8000008,"center":{"lat":33.62,"lon":-7.59},"tags":{"amenity":"pharmacy","name":"PHARMACIE FICTIVE BATIMENT"}},
+    {"type":"node","id":8000009,"lat":false,"lon":-7.62,"tags":{"amenity":"pharmacy","name":"POSITION FICTIVE INVALIDE"}},
+    {"type":"node","id":8000010,"lat":33.59,"lon":-7.62,"tags":{"shop":"chemist","name":"OBJET FICTIF NON PHARMACIE"}},
+    {"type":"relation","id":990001,"tags":{"boundary":"administrative","admin_level":"8","name":"COMMUNE FICTIVE POUR TEST UNIQUEMENT"},"members":[
+      {"type":"way","ref":990002,"role":"outer","geometry":[{"lon":-7.70,"lat":33.50},{"lon":-7.55,"lat":33.50},{"lon":-7.55,"lat":33.66}]},
+      {"type":"way","ref":990003,"role":"outer","geometry":[{"lon":-7.70,"lat":33.50},{"lon":-7.70,"lat":33.66},{"lon":-7.55,"lat":33.66}]}
+    ]}
+  ]
+}
